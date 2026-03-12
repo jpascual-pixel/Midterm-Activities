@@ -1,0 +1,240 @@
+/* --- GLOBAL STYLES --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image: url('your-background-image.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow: hidden; 
+}
+
+/* --- HEADER & LOGO --- */
+header {
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 0.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 2px solid #d4af37;
+}
+
+.logo-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #d4af37;
+}
+
+header h1 {
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 1.4rem;
+}
+
+/* --- NAVIGATION & ACTIVE HIGHLIGHT --- */
+nav { background-color: #222; }
+
+nav ul { 
+    list-style: none; 
+    display: flex; 
+    justify-content: center; 
+}
+
+nav a {
+    display: block;
+    color: #bbb;
+    text-decoration: none;
+    padding: 0.8rem 2rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+    /* Added transparent border to prevent "jumping" when active */
+    border-bottom: 3px solid transparent; 
+}
+
+/* This is the class you move manually in your HTML files */
+nav a.active {
+    color: #fff;
+    background-color: #333;
+    border-bottom: 3px solid #d4af37; 
+}
+
+nav a:hover:not(.active) { 
+    color: #d4af37; 
+}
+
+/* --- MAIN CONTAINER CARD --- */
+.main-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 2.5rem;
+    background: rgba(255, 255, 255, 0.94);
+    margin: 1rem auto;
+    width: 90%;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* --- HOME PAGE --- */
+.home-hero-title {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.featured-gallery {
+    display: flex;
+    gap: 20px;
+    margin: 1.5rem 0;
+}
+
+/* --- GALLERY PAGE (12 Circles) --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 12px; /* Tightened to fit on one screen */
+    width: 100%;
+    justify-items: center;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.gallery-item { text-align: center; }
+
+.gallery-circle {
+    width: 85px; /* Reduced slightly to ensure no scrolling */
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #d4af37;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    display: block;
+}
+
+.gallery-circle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    border-color: #1a1a1a;
+}
+
+.gallery-caption {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    margin-top: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* --- ABOUT PAGE --- */
+.profile-img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #222;
+    margin-bottom: 1rem;
+}
+
+.about-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+    color: #111;
+}
+
+.justified-para {
+    text-align: justify;
+    line-height: 1.5;
+    font-size: 0.85rem;
+    color: #333;
+    margin-bottom: 0.6rem;
+}
+
+/* --- CONTACT PAGE --- */
+.contact-wrapper {
+    display: flex;
+    gap: 40px;
+    width: 100%;
+}
+
+.contact-info { flex: 1; text-align: left; }
+
+.contact-info h3 {
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #d4af37;
+}
+
+.info-item { margin-bottom: 1rem; font-size: 0.9rem; color: #444; }
+.info-item strong { display: block; color: #111; text-transform: uppercase; font-size: 0.75rem; }
+
+.contact-form-container { flex: 1.5; display: flex; flex-direction: column; gap: 8px; }
+.form-group { display: flex; flex-direction: column; text-align: left; }
+.form-group label { font-size: 0.7rem; font-weight: bold; text-transform: uppercase; margin-bottom: 3px; }
+
+.form-group input, .form-group textarea {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.8rem;
+}
+
+.form-group textarea { resize: none; height: 60px; }
+
+.submit-btn {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 4px;
+}
+
+.submit-btn:hover { background: #d4af37; color: #000; }
+
+.cta-btn {
+    background: #111;
+    color: #fff;
+    padding: 0.7rem 1.8rem;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #000;
+    color: #ffffff;
+    text-align: center;
+    padding: 0.8rem;
+    font-size: 0.75rem;
+    width: 100%;
+}
